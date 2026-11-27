@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scorium — native implementations</title>
+  <meta name="description" content="Native Scorium implementations for Rust, TypeScript, Go and the JVM, with Python and .NET in progress. One language contract, version 0.2.1.">
+  <meta name="theme-color" content="#1b1815">
+  <meta property="og:title" content="Scorium — native implementations">
+  <meta property="og:description" content="One language contract. Native ports for Rust, TypeScript, Go and the JVM. Python and .NET in progress.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Scorium showcase home">
+      <img src="assets/icon.svg" width="40" height="40" alt="">
+      <span>SCORIUM</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="#ports">Ports</a>
+      <a href="#contract">Contract</a>
+      <a href="#code">Code</a>
+    </nav>
+    <div class="header-meta">
+      <span class="version-pill"><i aria-hidden="true"></i> Language 0.2.1</span>
+      <a class="header-link" href="https://github.com/Scorium-lang">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <p class="kicker">Scorium / native implementations</p>
+        <h1>One language.<br><span>Every host.</span></h1>
+        <p class="lede">Scorium is a readable, programmable configuration language with native ports, not wrappers. The contract stays the same; the API belongs to the host you already run.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#ports">Choose a host <span aria-hidden="true">↓</span></a>
+          <a class="button button-ghost" href="https://github.com/Scorium-lang/scorium-spec">Read the spec <span aria-hidden="true">↗</span></a>
+        </div>
+        <dl class="proof-strip">
+          <div><dt>4</dt><dd>released ports</dd></div>
+          <div><dt>56</dt><dd>shared fixtures</dd></div>
+          <div><dt>0</dt><dd>wrappers</dd></div>
+        </dl>
+      </div>
+
+      <aside class="ledger" aria-label="Implementation status">
+        <div class="ledger-head">
+          <span>Runtime ledger</span>
+          <span>Contract 0.2.1</span>
+        </div>
+        <div class="ledger-table">
+          <div class="ledger-row ledger-head-row" aria-hidden="true">
+            <span>Host</span><span>Release</span><span>Fixtures</span><span>Status</span>
+          </div>
+
+          <div class="ledger-row" style="--host: #d69a7a; --i: 0">
+            <div class="ledger-host">
+              <span class="monogram">RS</span>
+              <span><strong>Rust</strong><small>native</small></span>
+            </div>
+            <span class="ledger-release" data-label="release">v0.1.4</span>
+            <span class="ledger-fixtures" data-label="fixtures">56/56</span>
+            <span class="ledger-status status-released"><i aria-hidden="true"></i>released</span>
+          </div>
+
+          <div class="ledger-row" style="--host: #3178c6; --i: 1">
+            <div class="ledger-host">
+              <span class="monogram">TS</span>
+              <span><strong>TypeScript</strong><small>JavaScript</small></span>
+            </div>
+            <span class="ledger-release" data-label="release">v0.9.6</span>
+            <span class="ledger-fixtures" data-label="fixtures">55/55*</span>
+            <span class="ledger-status status-released"><i aria-hidden="true"></i>released</span>
+          </div>
+
+          <div class="ledger-row" style="--host: #00add8; --i: 2">
+            <div class="ledger-host">
+              <span class="monogram">GO</span>
+              <span><strong>Go</strong><small>native</small></span>
+            </div>
+            <span class="ledger-release" data-label="release">v0.1.0</span>
+            <span class="ledger-fixtures" data-label="fixtures">55/55*</span>
+            <span class="ledger-status status-released"><i aria-hidden="true"></i>released</span>
+          </div>
+
+          <div class="ledger-row" style="--host: #f2a33c; --i: 3">
+            <div class="ledger-host">
+              <span class="monogram">JVM</span>
+              <span><strong>JVM</strong><small>Java / Kotlin</small></span>
+            </div>
+            <span class="ledger-release" data-label="release">v0.1.0</span>
+            <span class="ledger-fixtures" data-label="fixtures">55/55*</span>
+            <span class="ledger-status status-released"><i aria-hidden="true"></i>released</span>
+          </div>
+
+          <div class="ledger-row" style="--host: #3776ab; --i: 4">
+            <div class="ledger-host">
+              <span class="monogram">PY</span>
+              <span><strong>Python</strong><small>native</small></span>
+            </div>
+            <span class="ledger-release" data-label="release">scaffold</span>
+            <span class="ledger-fixtures" data-label="fixtures">—</span>
+            <span class="ledger-status status-dev"><i aria-hidden="true"></i>in development</span>
+          </div>
+
+          <div class="ledger-row" style="--host: #8a63d2; --i: 5">
+            <div class="ledger-host">
+              <span class="monogram">C#</span>
+              <span><strong>.NET</strong><small>C#</small></span>
+            </div>
+            <span class="ledger-release" data-label="release">planned</span>
+            <span class="ledger-fixtures" data-label="fixtures">—</span>
+            <span class="ledger-status status-plan"><i aria-hidden="true"></i>planned</span>
+          </div>
+        </div>
+        <div class="ledger-foot">
+          <a href="https://github.com/Scorium-lang/scorium-spec">Normative spec <span aria-hidden="true">↗</span></a>
+          <span>* Lua-required fixture is capability-skipped.</span>
+        </div>
+      </aside>
+    </section>
+
+    <section class="contract-band" aria-label="Shared contract">
+      <div><span>Core</span><strong>parse · evaluate · schema · format</strong></div>
+      <div><span>Tooling</span><strong>check · parse · fmt · eval</strong></div>
+      <div><span>Lua</span><strong>Rust implementation only</strong></div>
+    </section>
+
+    <section class="section" id="ports">
+      <div class="section-inner">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Available now</p>
+            <h2>Pick a host,<br>not a dialect.</h2>
+          </div>
+          <p>Four released ports implement the same 0.2.1 core in Rust, TypeScript, Go and on the JVM. Package managers, APIs and runtimes differ; values, diagnostics and canonical output do not.</p>
+        </div>
+
+        <div class="port-grid">
+          <article class="port-card" style="--host: #d69a7a">
+            <div class="port-top">
+              <div class="port-id">
+                <span class="port-mono">RS</span>
+                <div><h3>Rust</h3><p>native implementation</p></div>
+              </div>
+              <span class="status status-released"><i aria-hidden="true"></i>released</span>
+            </div>
+            <div class="port-metrics">
+              <div class="metric"><strong>v0.1.4</strong><span>release</span></div>
+              <div class="metric"><strong>56/56</strong><span>fixtures</span></div>
+            </div>
+            <p class="port-desc">Native parser, evaluator, schema, formatter and CLI. The only port with the Lua execution surface.</p>
+            <div class="install">
+              <code><span class="prompt">$</span> cargo add scorium</code>
+              <button class="copy" type="button" data-copy="cargo add scorium" aria-label="Copy Rust install command">copy</button>
+            </div>
+            <p class="port-note">CLI: <code>cargo install scorium-cli</code></p>
+            <div class="port-links">
+              <a href="https://github.com/Scorium-lang/scorium-rs">GitHub <span aria-hidden="true">↗</span></a>
+              <a href="https://crates.io/crates/scorium">crates.io <span aria-hidden="true">↗</span></a>
+              <a href="https://crates.io/crates/scorium-cli">CLI <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="port-card" style="--host: #3178c6">
+            <div class="port-top">
+              <div class="port-id">
+                <span class="port-mono">TS</span>
+                <div><h3>TypeScript</h3><p>JavaScript / Node 22+</p></div>
+              </div>
+              <span class="status status-released"><i aria-hidden="true"></i>released</span>
+            </div>
+            <div class="port-metrics">
+              <div class="metric"><strong>v0.9.6</strong><span>release</span></div>
+              <div class="metric"><strong>55/55*</strong><span>applicable</span></div>
+            </div>
+            <p class="port-desc">Native parser, evaluator, schema, formatter and CLI. Exact integer semantics without giving up the JavaScript host API.</p>
+            <div class="install">
+              <code><span class="prompt">$</span> npm install scorium</code>
+              <button class="copy" type="button" data-copy="npm install scorium" aria-label="Copy TypeScript install command">copy</button>
+            </div>
+            <p class="port-note">Package and CLI share the npm <code>scorium</code> name.</p>
+            <div class="port-links">
+              <a href="https://github.com/Scorium-lang/scorium-js">GitHub <span aria-hidden="true">↗</span></a>
+              <a href="https://www.npmjs.com/package/scorium">npm <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="port-card" style="--host: #00add8">
+            <div class="port-top">
+              <div class="port-id">
+                <span class="port-mono">GO</span>
+                <div><h3>Go</h3><p>native Go module</p></div>
+              </div>
+              <span class="status status-released"><i aria-hidden="true"></i>released</span>
+            </div>
+            <div class="port-metrics">
+              <div class="metric"><strong>v0.1.0</strong><span>release</span></div>
+              <div class="metric"><strong>55/55*</strong><span>applicable</span></div>
+            </div>
+            <p class="port-desc">Native parser, evaluator, schema, formatter and CLI. A zero-dependency Go module, checked against the shared corpus.</p>
+            <div class="install">
+              <code><span class="prompt">$</span> go get github.com/Scorium-lang/scorium-go@v0.1.0</code>
+              <button class="copy" type="button" data-copy="go get github.com/Scorium-lang/scorium-go@v0.1.0" aria-label="Copy Go install command">copy</button>
+            </div>
+            <p class="port-note">No external dependencies · native Go module.</p>
+            <div class="port-links">
+              <a href="https://github.com/Scorium-lang/scorium-go">GitHub <span aria-hidden="true">↗</span></a>
+              <a href="https://pkg.go.dev/github.com/Scorium-lang/scorium-go">pkg.go.dev <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="port-card" style="--host: #f2a33c">
+            <div class="port-top">
+              <div class="port-id">
+                <span class="port-mono">JVM</span>
+                <div><h3>JVM</h3><p>Java / Kotlin · JDK 21+</p></div>
+              </div>
+              <span class="status status-released"><i aria-hidden="true"></i>released</span>
+            </div>
+            <div class="port-metrics">
+              <div class="metric"><strong>v0.1.0</strong><span>release</span></div>
+              <div class="metric"><strong>55/55*</strong><span>applicable</span></div>
+            </div>
+            <p class="port-desc">A Java 21 core with a Kotlin-friendly API, schema and CLI. One shared engine, not a second implementation.</p>
+            <div class="install">
+              <code><span class="prompt">$</span> git clone -b v0.1.0 https://github.com/Scorium-lang/scorium-jvm</code>
+              <button class="copy" type="button" data-copy="git clone -b v0.1.0 https://github.com/Scorium-lang/scorium-jvm" aria-label="Copy JVM install command">copy</button>
+            </div>
+            <p class="port-note">GitHub release only · build with Gradle.</p>
+            <div class="port-links">
+              <a href="https://github.com/Scorium-lang/scorium-jvm">GitHub <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/Scorium-lang/scorium-jvm/releases/tag/v0.1.0">v0.1.0 release <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </div>
+
+        <p class="grid-note"><span>*</span> TypeScript, Go and JVM pass 55/55 applicable fixtures. The Lua-required case is capability-skipped while spec §7 remains an informative proposal. Rust passes 56/56.</p>
+
+        <div class="horizon-head">
+          <div>
+            <p class="section-kicker">Host horizon</p>
+            <h2>Next in the core sample.</h2>
+          </div>
+          <p>Python is the active next port. .NET follows it. Neither has a public package yet.</p>
+        </div>
+        <div class="horizon-grid">
+          <article class="horizon-card" style="--host: #3776ab">
+            <div class="horizon-top">
+              <span class="port-mono">PY</span>
+              <div><h3>Python</h3><p>in development</p></div>
+            </div>
+            <p>Early scaffold: package layout, toolchain and CI are in place. The language core is the next port. Targets 0.2.1 on Python 3.12+.</p>
+            <div class="horizon-foot">
+              <span>No public package yet</span>
+              <a href="https://github.com/Scorium-lang/scorium-spec">Read the contract <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="horizon-card" style="--host: #8a63d2">
+            <div class="horizon-top">
+              <span class="port-mono">C#</span>
+              <div><h3>.NET</h3><p>planned</p></div>
+            </div>
+            <p>After Python. The host target is .NET, with the same language contract and the same conformance bar. No repository or package yet.</p>
+            <div class="horizon-foot">
+              <span>Planned host</span>
+              <a href="https://github.com/Scorium-lang/scorium-spec">Read the contract <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-contract" id="contract">
+      <div class="section-inner contract-grid">
+        <div class="contract-copy">
+          <p class="section-kicker">The contract</p>
+          <h2>The spec is the source of truth.</h2>
+          <p>Compatibility comes from versioned conformance fixtures, not shared source code. Every port runs the same corpus and reports the language version it supports. Host APIs stay idiomatic; the semantics do not drift.</p>
+          <div class="contract-stamp">
+            <strong>0.2.1</strong>
+            <span>stable language contract<br>sections 0–6 normative</span>
+          </div>
+          <div class="contract-links">
+            <a href="https://github.com/Scorium-lang/scorium-spec">Specification <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/Scorium-lang/scorium-spec/tree/main/conformance/v0.2.1">Conformance fixtures <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+
+        <p class="matrix-scroll-hint">Swipe for all capabilities <span aria-hidden="true">→</span></p>
+        <div class="matrix-wrap">
+          <table class="matrix">
+            <thead>
+              <tr><th scope="col">Host</th><th scope="col">Core</th><th scope="col">Schema</th><th scope="col">Format</th><th scope="col">CLI</th><th scope="col">Lua</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><span class="matrix-host" style="--host: #d69a7a"><span class="matrix-mono">RS</span>Rust</span></th>
+                <td><span class="yes" aria-label="Yes">✓</span></td>
+                <td><span class="yes" aria-label="Yes">✓</span></td>
+                <td><span class="yes" aria-label="Yes">✓</span></td>
+                <td><span class="yes" aria-label="Yes">✓</span></td>
+                <td><span class="lua">full</span></td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="matrix-host" style="--host: #3178c6"><span class="matrix-mono">TS</span>TypeScript</span></th>
+                <td><span class="yes" aria-label="Yes">✓</span></td>
+                <td><span class="yes" aria-label="Yes">✓</span></td>
+                <td><span class="yes" aria-label="Yes">✓</span></td>
+                <td><span class="yes" aria-label="Yes">✓</span></td>
+                <td><span class="skip">skip</span></td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="matrix-host" style="--host: #00add8"><span class="matrix-mono">GO</span>Go</span></th>
+                <td><span class="yes" aria-label="Yes">✓</span></td>
+                <td><span class="yes" aria-label="Yes">✓</span></td>
+                <td><span class="yes" aria-label="Yes">✓</span></td>
+                <td><span class="yes" aria-label="Yes">✓</span></td>
+                <td><span class="skip">skip</span></td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="matrix-host" style="--host: #f2a33c"><span class="matrix-mono">JVM</span>JVM</span></th>
+                <td><span class="yes" aria-label="Yes">✓</span></td>
+                <td><span class="yes" aria-label="Yes">✓</span></td>
+                <td><span class="yes" aria-label="Yes">✓</span></td>
+                <td><span class="yes" aria-label="Yes">✓</span></td>
+                <td><span class="skip">skip</span></td>
+              </tr>
+              <tr class="matrix-pending">
+                <th scope="row"><span class="matrix-host" style="--host: #3776ab"><span class="matrix-mono">PY</span>Python <em>in development</em></span></th>
+                <td colspan="5">not yet</td>
+              </tr>
+              <tr class="matrix-pending">
+                <th scope="row"><span class="matrix-host" style="--host: #8a63d2"><span class="matrix-mono">C#</span>.NET <em>planned</em></span></th>
+                <td colspan="5">not yet</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="matrix-note">Lua is a Rust-only capability while §7 remains an informative proposal. The other released ports reject <code>script {}</code> explicitly rather than ignoring it.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="code">
+      <div class="section-inner">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Shared tooling</p>
+            <h2>Same file.<br>Same values.</h2>
+          </div>
+          <p>Every released CLI exposes the same four verbs. Parse, evaluate, format and validate are the language contract in executable form.</p>
+        </div>
+
+        <div class="code-grid">
+          <div class="code-panel">
+            <div class="code-head">
+              <span>examples/services.scor</span>
+              <span>language 0.2.1</span>
+            </div>
+            <ol class="code-lines">
+              <li><span class="cl"><span class="tok-var">@base_port</span> = <span class="tok-num">8000</span></span></li>
+              <li><span class="cl"> </span></li>
+              <li><span class="cl"><span class="tok-node">server</span> {</span></li>
+              <li><span class="cl">    host = <span class="tok-str">localhost</span></span></li>
+              <li><span class="cl">    port = <span class="tok-ref">base_port</span> + <span class="tok-num">80</span></span></li>
+              <li><span class="cl">    timeout = <span class="tok-num">5s</span></span></li>
+              <li><span class="cl">    enabled = <span class="tok-bool">true</span></span></li>
+              <li><span class="cl">}</span></li>
+              <li><span class="cl"> </span></li>
+              <li><span class="cl"><span class="tok-kw">for</span> i = <span class="tok-num">1</span>, <span class="tok-num">3</span> <span class="tok-kw">do</span></span></li>
+              <li><span class="cl">    <span class="tok-node">worker</span> {</span></li>
+              <li><span class="cl">        name = <span class="tok-str">worker-<span class="tok-ref">$i</span></span></span></li>
+              <li><span class="cl">        index = <span class="tok-ref">i</span></span></li>
+              <li><span class="cl">    }</span></li>
+              <li><span class="cl"><span class="tok-kw">end</span></span></li>
+            </ol>
+            <div class="code-foot"><span class="status-dot" aria-hidden="true"></span> parsed · evaluated · schema valid</div>
+          </div>
+
+          <div class="tooling">
+            <div class="tool"><code>scorium check</code><span>Parse and evaluate; report diagnostics.</span></div>
+            <div class="tool"><code>scorium parse</code><span>Print the portable syntax tree.</span></div>
+            <div class="tool"><code>scorium fmt</code><span>Canonical formatting; idempotent by contract.</span></div>
+            <div class="tool"><code>scorium eval</code><span>Print the evaluated configuration tree.</span></div>
+            <p class="tool-note"><code>--json</code> is available on check, parse and eval for editors and CI.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-main">
+      <a class="brand" href="#top" aria-label="Scorium showcase home">
+        <img src="assets/icon.svg" width="36" height="36" alt="">
+        <span>SCORIUM</span>
+      </a>
+      <p class="footer-tagline">Readable on the surface.<br>Programmable when you need it.</p>
+      <div class="footer-links">
+        <a href="https://github.com/Scorium-lang">GitHub <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/Scorium-lang/scorium-spec">Spec <span aria-hidden="true">↗</span></a>
+        <a href="https://fiwlabs.dev">Fiw Labs <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p>Scorium is source-available under <a href="LICENSE">PolyForm Strict 1.0.0</a>. Commercial use requires a written agreement; see <a href="https://github.com/Scorium-lang/scorium-spec/blob/main/COMMERCIAL.md">COMMERCIAL.md</a>.</p>
+      <p>Scorium artwork by <a href="https://github.com/Fi3w0">Fi3w0</a>, licensed under <a href="assets/ARTWORK_LICENSE">CC BY-NC-SA 4.0</a>. This page is a showcase; the specification is normative.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
