@@ -6,7 +6,7 @@
 
 **Readable on the surface. Programmable when you need it.**
 
-Scorium is a configuration language for files people write by hand. It starts as plain typed data. When a file needs a variable, a condition, a loop or a function, the language is already there — no migration to YAML anchors, templates or a second scripting layer.
+Scorium is a configuration language for files people write by hand. It starts as plain typed data. When a file needs a variable, a condition, a loop or a function, the language is already there. No migration to YAML anchors, templates or a second scripting layer.
 
 **[Open the live showcase →](https://scorium-lang.github.io/scorium-showcase/)**
 
@@ -68,8 +68,8 @@ The specification is the source of truth. Each implementation targets the same l
 | TypeScript / JavaScript | [scorium-js](https://github.com/Scorium-lang/scorium-js) | Released |
 | Go | [scorium-go](https://github.com/Scorium-lang/scorium-go) | Released |
 | JVM / JDK | [scorium-jvm](https://github.com/Scorium-lang/scorium-jvm) | Released |
-| Python | — | In development |
-| .NET / C# | — | Planned |
+| Python | scorium-python (not public yet) | In development: core done, 55/55 applicable fixtures |
+| .NET / C# | not started | Planned |
 
 The live showcase has current versions, install commands and the capability matrix.
 
@@ -77,11 +77,13 @@ The live showcase has current versions, install commands and the capability matr
 
 The language contract is **0.2.1**, stable for the core language. Implementation libraries are still pre-1.0, so host APIs can change between minor releases. Python is the active next port; .NET follows.
 
+Next for the language itself: Lua scripts become part of the core. Every port will run sandboxed `script {}` blocks that can define functions the config calls, emit entries in order, and provide callbacks the host runs later. Today only Rust executes Lua; the other ports reject `script {}` with a clear error.
+
 ## Try it
 
-- [Live showcase](https://scorium-lang.github.io/scorium-showcase/) — what each port looks like and how to install it.
-- [Specification](https://github.com/Scorium-lang/scorium-spec) — the normative language definition.
-- [GitHub org](https://github.com/Scorium-lang) — every implementation and the spec.
+- [Live showcase](https://scorium-lang.github.io/scorium-showcase/): what each port looks like and how to install it.
+- [Specification](https://github.com/Scorium-lang/scorium-spec): the normative language definition.
+- [GitHub org](https://github.com/Scorium-lang): every implementation and the spec.
 
 ## This repo
 

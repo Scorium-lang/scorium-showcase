@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Scorium — native implementations</title>
+  <title>Scorium: native implementations</title>
   <meta name="description" content="Native Scorium implementations for Rust, TypeScript, Go and the JVM, with Python and .NET in progress. One language contract, version 0.2.1.">
   <meta name="theme-color" content="#1b1815">
-  <meta property="og:title" content="Scorium — native implementations">
+  <meta property="og:title" content="Scorium: native implementations">
   <meta property="og:description" content="One language contract. Native ports for Rust, TypeScript, Go and the JVM. Python and .NET in progress.">
   <meta property="og:type" content="website">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
@@ -103,8 +103,8 @@
               <span class="monogram">PY</span>
               <span><strong>Python</strong><small>native</small></span>
             </div>
-            <span class="ledger-release" data-label="release">scaffold</span>
-            <span class="ledger-fixtures" data-label="fixtures">—</span>
+            <span class="ledger-release" data-label="release">unreleased</span>
+            <span class="ledger-fixtures" data-label="fixtures">55/55*</span>
             <span class="ledger-status status-dev"><i aria-hidden="true"></i>in development</span>
           </div>
 
@@ -114,7 +114,7 @@
               <span><strong>.NET</strong><small>C#</small></span>
             </div>
             <span class="ledger-release" data-label="release">planned</span>
-            <span class="ledger-fixtures" data-label="fixtures">—</span>
+            <span class="ledger-fixtures" data-label="fixtures">none yet</span>
             <span class="ledger-status status-plan"><i aria-hidden="true"></i>planned</span>
           </div>
         </div>
@@ -128,7 +128,7 @@
     <section class="contract-band" aria-label="Shared contract">
       <div><span>Core</span><strong>parse · evaluate · schema · format</strong></div>
       <div><span>Tooling</span><strong>check · parse · fmt · eval</strong></div>
-      <div><span>Lua</span><strong>Rust implementation only</strong></div>
+      <div><span>Lua</span><strong>Rust today · every port next</strong></div>
     </section>
 
     <section class="section" id="ports">
@@ -247,7 +247,7 @@
             <p class="section-kicker">Host horizon</p>
             <h2>Next in the core sample.</h2>
           </div>
-          <p>Python is the active next port. .NET follows it. Neither has a public package yet.</p>
+          <p>Python is the active next port: its core is done and passes the shared corpus. .NET follows it. Neither has a public package yet.</p>
         </div>
         <div class="horizon-grid">
           <article class="horizon-card" style="--host: #3776ab">
@@ -255,7 +255,7 @@
               <span class="port-mono">PY</span>
               <div><h3>Python</h3><p>in development</p></div>
             </div>
-            <p>Early scaffold: package layout, toolchain and CI are in place. The language core is the next port. Targets 0.2.1 on Python 3.12+.</p>
+            <p>Native parser, evaluator, schema, formatter and CLI, passing 55/55 applicable fixtures. Packaging and Lua come next. Targets 0.2.1 on Python 3.12+.</p>
             <div class="horizon-foot">
               <span>No public package yet</span>
               <a href="https://github.com/Scorium-lang/scorium-spec">Read the contract <span aria-hidden="true">↗</span></a>
@@ -333,7 +333,11 @@
               </tr>
               <tr class="matrix-pending">
                 <th scope="row"><span class="matrix-host" style="--host: #3776ab"><span class="matrix-mono">PY</span>Python <em>in development</em></span></th>
-                <td colspan="5">not yet</td>
+                <td><span class="yes" aria-label="Yes">✓</span></td>
+                <td><span class="yes" aria-label="Yes">✓</span></td>
+                <td><span class="yes" aria-label="Yes">✓</span></td>
+                <td><span class="yes" aria-label="Yes">✓</span></td>
+                <td><span class="skip">skip</span></td>
               </tr>
               <tr class="matrix-pending">
                 <th scope="row"><span class="matrix-host" style="--host: #8a63d2"><span class="matrix-mono">C#</span>.NET <em>planned</em></span></th>
@@ -341,7 +345,7 @@
               </tr>
             </tbody>
           </table>
-          <p class="matrix-note">Lua is a Rust-only capability while §7 remains an informative proposal. The other released ports reject <code>script {}</code> explicitly rather than ignoring it.</p>
+          <p class="matrix-note">Today Lua runs only in Rust. The next language version makes sandboxed Lua scripts part of the core, so every port will run <code>script {}</code>; the spec draft is in progress. Until then the other ports reject <code>script {}</code> explicitly rather than ignoring it.</p>
         </div>
       </div>
     </section>
